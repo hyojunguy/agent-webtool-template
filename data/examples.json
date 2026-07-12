@@ -1,0 +1,10 @@
+{
+  "_comment": "Fixtures for the example core. Each case pins hand-verifiable truths so the unit test and the independent Python audit both anchor to the same ground truth. Replace with your own tool's fixtures.",
+  "cases": [
+    { "id": "empty",   "text": "",                                  "expect": { "words": 0, "sentences": 0, "chars": 0,  "lines": 0 } },
+    { "id": "hello",   "text": "Hello world.",                      "expect": { "words": 2, "sentences": 1, "chars": 12, "lines": 1 } },
+    { "id": "twoSent", "text": "One fish. Two fish!",               "expect": { "words": 4, "sentences": 2, "chars": 19, "lines": 1 } },
+    { "id": "multiline","text": "Line one\nLine two\nLine three",   "expect": { "words": 6, "sentences": 0, "chars": 28, "lines": 3 } },
+    { "id": "question","text": "Is this a test? Yes.",              "expect": { "words": 5, "sentences": 2, "chars": 20, "lines": 1 } }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-webtool-template · client-side static tool skeleton</title>
+<meta name="description" content="A zero-dependency, 100% client-side static-web-tool template: pure testable core + independent audit + CI gates + GitHub Pages. Fork it to build your own no-key, no-server browser tool.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>agent-webtool-template</h1>
+  <p class="sub">A skeleton for building <b>100% client-side</b> browser tools — no key, no server, no build step, no data egress. Replace the example below with your own logic. <b>This page is the working example.</b></p>
+</header>
+
+<main id="app">
+  <section class="panel inputs">
+    <h2>Input</h2>
+    <label>Paste text <span class="hint">example: text statistics</span>
+      <textarea id="input" rows="12" placeholder="Type or paste any text…">The template ships a working example: paste text and it reports words, sentences, characters, and reading time — all computed in your browser.</textarea>
+    </label>
+  </section>
+
+  <section class="panel results">
+    <h2>Result</h2>
+    <div id="out"></div>
+  </section>
+</main>
+
+<section class="how">
+  <details open>
+    <summary>How this template works</summary>
+    <ul>
+      <li><b>Pure core</b> — <code>assets/compute.js</code> is a DOM-free, deterministic function usable in the browser and in Node, so the <b>same code path</b> is unit-tested and shipped.</li>
+      <li><b>Independent audit</b> — <code>audit/reference_audit.py</code> re-derives the result from scratch (not copied from the JS) and cross-checks the shipped output field-by-field, pinned by hand-computed anchors.</li>
+      <li><b>CI gates</b> — <code>.github/workflows/validate.yml</code> runs the unit test, the audit parity check, JSON validation, and an HTML-wiring sanity check on every push.</li>
+      <li><b>Deploy</b> — <code>.github/workflows/pages.yml</code> publishes the static site to GitHub Pages. No secrets, no dependencies.</li>
+    </ul>
+    <p class="dim">See <code>TEMPLATE.md</code> for the step-by-step guide to specializing this skeleton into a new tool.</p>
+  </details>
+</section>
+
+<footer>
+  <p>100% client-side · <a href="https://github.com/hyojunguy/agent-webtool-template">GitHub</a> · MIT · a reusable skeleton, not a product.</p>
+</footer>
+
+<script src="assets/compute.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
